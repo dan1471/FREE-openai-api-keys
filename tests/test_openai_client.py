@@ -27,6 +27,16 @@ class OpenAIClientTests(unittest.TestCase):
             with self.assertRaisesRegex(ProviderError, "OPENAI_API_KEY is not set"):
                 complete([])
 
+    def test_quiz_requests_json_output(self):
+        response = unittest.mock.MagicMock()
+        response.__enter__.return_value.read.return_value = b'{"choices":[{"message":{"content":"{}"}}]}'
+        with patch.dict(os.environ, {"OPENAI_API_KEY": "test-key"}):
+            with patch("integrations.openai_client.urlopen", return_value=response) as urlopen:
+                complete([], json_mode=True)
+
+        payload = json.loads(urlopen.call_args.args[0].data)
+        self.assertEqual(payload["response_format"], {"type": "json_object"})
+
 
 if __name__ == "__main__":
     unittest.main()

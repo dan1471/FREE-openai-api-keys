@@ -6,8 +6,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from assistant.chat import ChatInputError, answer
+from assistant.chat import ChatInputError, QuizFormatError, answer, parse_quiz
 from integrations.openai_client import ProviderError, complete
+from integrations.youtube_search import ResourceSearchError, search_videos
 
 STATIC_DIR = Path(__file__).parent / "static"
 MAX_REQUEST_BYTES = 700_000
@@ -35,7 +36,8 @@ class JarvisHandler(BaseHTTPRequestHandler):
         self.wfile.write(content)
 
     def do_POST(self):
-        if urlsplit(self.path).path != "/api/chat":
+        path = urlsplit(self.path).path
+        if path not in {"/api/chat", "/api/resources"}:
             self._send_json(404, {"error": "Not found."})
             return
         try:
@@ -50,27 +52,55 @@ class JarvisHandler(BaseHTTPRequestHandler):
         try:
             payload = json.loads(self.rfile.read(content_length).decode("utf-8"))
             if not isinstance(payload, dict):
-                raise ChatInputError("The chat request must be a JSON object.")
+                raise ChatInputError("The request must be a JSON object.")
+            if path == "/api/resources":
+                if set(payload) - {"topic", "grade", "language"}:
+                    raise ChatInputError("Only a learning topic, grade, and language may be sent to video search.")
+                resources = search_videos(
+                    payload.get("topic"),
+                    payload.get("grade", "not_specified"),
+                    payload.get("language", "auto"),
+                )
+                self._send_json(200, {"source": "YouTube", "safe_search": "strict", "resources": resources})
+                return
+
+            if set(payload) - {"message", "history", "files", "grade", "language", "teaching_mode"}:
+                raise ChatInputError("The chat request contains unsupported fields.")
+            teaching_mode = payload.get("teaching_mode", "teach")
             response = answer(
                 payload.get("message"),
                 payload.get("history", []),
                 payload.get("files", []),
                 complete,
+                payload.get("grade", "not_specified"),
+                payload.get("language", "auto"),
+                teaching_mode,
             )
+            result = {"quiz": parse_quiz(response)} if teaching_mode == "quiz" else {"reply": response}
         except (UnicodeDecodeError, json.JSONDecodeError):
             self._send_json(400, {"error": "The chat request must contain valid JSON."})
             return
         except ChatInputError as error:
             self._send_json(400, {"error": str(error)})
             return
+        except QuizFormatError as error:
+            self._send_json(502, {"error": str(error)})
+            return
+        except ValueError as error:
+            self._send_json(400, {"error": str(error)})
+            return
         except ProviderError as error:
             status = 503 if "OPENAI_API_KEY is not set" in str(error) else 502
             self._send_json(status, {"error": str(error)})
             return
+        except ResourceSearchError as error:
+            status = 503 if "not configured" in str(error) else 502
+            self._send_json(status, {"error": str(error)})
+            return
 
-        self._send_json(200, {"reply": response})
+        self._send_json(200, result)
 
-    def _send_json(self, status: int, payload: dict[str, str]):
+    def _send_json(self, status: int, payload: dict[str, object]):
         body = json.dumps(payload).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")

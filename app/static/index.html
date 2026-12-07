@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111827">
-    <title>Jarvis — text chat</title>
+    <meta name="description" content="Jarvis is a grade-aware learning assistant for K–12 students.">
+    <title>Jarvis — learn anything</title>
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
@@ -12,47 +13,128 @@
       <header class="topbar">
         <a class="brand" href="/" aria-label="Jarvis home">
           <span class="brand-mark" aria-hidden="true">J</span>
-          <span>Jarvis</span>
+          <span>Jarvis <span class="brand-subtitle">learning assistant</span></span>
         </a>
-        <span class="status"><span class="status-dot"></span> Text chat</span>
+        <span class="status"><span class="status-dot"></span> K–12 learning</span>
       </header>
+
+      <section class="settings" aria-label="Learning preferences">
+        <div class="setting">
+          <label for="grade">Grade</label>
+          <select id="grade" name="grade">
+            <option value="not_specified">Choose grade</option>
+            <option value="K">Kindergarten</option>
+            <option value="1">Grade 1</option>
+            <option value="2">Grade 2</option>
+            <option value="3">Grade 3</option>
+            <option value="4">Grade 4</option>
+            <option value="5">Grade 5</option>
+            <option value="6">Grade 6</option>
+            <option value="7">Grade 7</option>
+            <option value="8">Grade 8</option>
+            <option value="9">Grade 9</option>
+            <option value="10">Grade 10</option>
+            <option value="11">Grade 11</option>
+            <option value="12">Grade 12</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label for="language">Reply language</label>
+          <select id="language" name="language">
+            <option value="auto">Match my message</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="pt">Português</option>
+            <option value="hi">हिन्दी</option>
+            <option value="ur">اردو</option>
+            <option value="ar">العربية</option>
+            <option value="zh">中文</option>
+          </select>
+        </div>
+        <div class="setting setting-wide">
+          <label for="teaching-mode">How should Jarvis help?</label>
+          <select id="teaching-mode" name="teaching-mode">
+            <option value="teach">Teach me (explanation, example, steps, notes)</option>
+            <option value="theory">Explain the theory</option>
+            <option value="example">Show practical examples</option>
+            <option value="steps">Guide me step by step</option>
+            <option value="notes">Make short study notes</option>
+            <option value="quiz">Give me a quick quiz</option>
+          </select>
+        </div>
+      </section>
 
       <section class="conversation" aria-labelledby="heading">
         <div class="welcome" id="welcome">
           <div class="welcome-mark" aria-hidden="true">J</div>
-          <p class="eyebrow">YOUR PERSONAL ASSISTANT</p>
-          <h1 id="heading">What can I help with?</h1>
-          <p class="welcome-copy">Ask a question, or add a document and ask Jarvis about its contents.</p>
-          <div class="suggestions" aria-label="Example questions">
-            <button type="button" class="suggestion" data-prompt="Summarize the key points in my file.">Summarize a file</button>
-            <button type="button" class="suggestion" data-prompt="What should I know about this topic?">Ask a question</button>
+          <p class="eyebrow">YOUR K–12 LEARNING COMPANION</p>
+          <h1 id="heading">What would you like to learn?</h1>
+          <p class="welcome-copy">Ask about a topic, get help understanding a file, or practise with a short quiz. Choose a grade and reply language above.</p>
+          <div class="suggestions" aria-label="Example learning questions">
+            <button type="button" class="suggestion" data-prompt="Explain fractions using a simple example.">Explain a concept</button>
+            <button type="button" class="suggestion" data-prompt="Help me understand the key idea in my notes." data-focus="files">Ask about a file</button>
           </div>
         </div>
-        <div class="messages" id="messages" aria-live="polite" aria-label="Conversation"></div>
+        <div class="messages" id="messages" aria-live="polite" aria-label="Learning conversation"></div>
       </section>
 
       <form class="composer" id="chat-form">
         <div class="file-row" id="file-row" hidden>
           <span class="file-label">Attached files</span>
           <ul id="file-list"></ul>
-          <button type="button" id="clear-files" class="clear-files">Remove all</button>
+          <button type="button" id="clear-files" class="text-button">Remove all</button>
         </div>
-        <label class="sr-only" for="message">Message Jarvis</label>
-        <textarea id="message" rows="1" maxlength="4000" placeholder="Message Jarvis..." required></textarea>
+        <label class="sr-only" for="message">Ask Jarvis a learning question</label>
+        <textarea id="message" rows="1" maxlength="4000" placeholder="Ask a question or describe what you’re learning…" required></textarea>
         <div class="composer-tools">
           <div class="composer-left">
             <label class="attach-button" for="files" title="Attach text or code files">
-              <span aria-hidden="true">＋</span> Add files
+              <span aria-hidden="true">＋</span> Add a file
             </label>
             <input id="files" type="file" multiple accept=".txt,.md,.py,.json,.csv,.html,.css,.js" hidden>
-            <span class="privacy-note">Files are sent to the AI provider with your question.</span>
+            <span class="privacy-note">Text files only · sent with your question</span>
           </div>
-          <button class="send-button" id="send" type="submit" aria-label="Send message">
-            <span>Send</span><span aria-hidden="true">↑</span>
+          <button class="send-button" id="send" type="submit">
+            <span>Ask Jarvis</span><span aria-hidden="true">↑</span>
           </button>
         </div>
       </form>
-      <p class="footnote">Jarvis can make mistakes. Don’t share sensitive information.</p>
+
+      <section class="resources panel" aria-labelledby="resource-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">KEEP EXPLORING</p>
+            <h2 id="resource-heading">Find learning videos</h2>
+          </div>
+          <span class="source-badge">YouTube · strict SafeSearch</span>
+        </div>
+        <form id="resource-form" class="resource-form">
+          <label class="sr-only" for="resource-topic">Learning topic for video search</label>
+          <input id="resource-topic" type="search" maxlength="160" placeholder="Search a topic, e.g. photosynthesis" required>
+          <button class="secondary-button" id="resource-submit" type="submit">Find videos</button>
+        </form>
+        <p class="privacy-note resource-note">Search only for a learning topic. This sends your topic, selected grade, and language to YouTube—not your chat or files. Don’t include names or private details.</p>
+        <p class="resource-status" id="resource-status" aria-live="polite"></p>
+        <ol class="resource-results" id="resource-results"></ol>
+      </section>
+
+      <section class="progress panel" aria-labelledby="progress-heading">
+        <div class="panel-heading progress-heading">
+          <div>
+            <p class="eyebrow">ON THIS DEVICE ONLY</p>
+            <h2 id="progress-heading">Learning progress</h2>
+          </div>
+          <label class="save-setting"><input id="save-progress" type="checkbox" checked> Save progress locally</label>
+        </div>
+        <p class="progress-counts"><span><strong id="questions-count">0</strong> topics explored</span><span><strong id="quiz-count">0</strong> quiz answers correct</span></p>
+        <div class="progress-footer">
+          <p class="progress-status" id="progress-status" aria-live="polite">Only totals are saved in this browser; no names, questions, files, or grades are stored.</p>
+          <button class="text-button" id="clear-progress" type="button">Clear progress</button>
+        </div>
+      </section>
+
+      <p class="footnote">Jarvis can make mistakes—check important answers with a teacher. Voice chat isn’t available in this milestone. Don’t share personal information.</p>
     </main>
     <script src="/app.js" defer></script>
   </body>

@@ -13,18 +13,19 @@ class ProviderError(RuntimeError):
     """Raised when the configured chat provider cannot return a response."""
 
 
-def complete(messages: list[dict[str, str]]) -> str:
+def complete(messages: list[dict[str, str]], json_mode: bool = False) -> str:
     api_key = os.environ.get("OPENAI_API_KEY", "").strip()
     if not api_key:
         raise ProviderError("OPENAI_API_KEY is not set. Add it to your local environment and restart Jarvis.")
 
-    body = json.dumps(
-        {
-            "model": os.environ.get("OPENAI_MODEL", DEFAULT_MODEL),
-            "messages": messages,
-            "max_tokens": 800,
-        }
-    ).encode("utf-8")
+    payload = {
+        "model": os.environ.get("OPENAI_MODEL", DEFAULT_MODEL),
+        "messages": messages,
+        "max_tokens": 800,
+    }
+    if json_mode:
+        payload["response_format"] = {"type": "json_object"}
+    body = json.dumps(payload).encode("utf-8")
     request = Request(
         API_URL,
         data=body,
