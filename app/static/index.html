@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>Jarvis — text chat</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Jarvis home">
+          <span class="brand-mark" aria-hidden="true">J</span>
+          <span>Jarvis</span>
+        </a>
+        <span class="status"><span class="status-dot"></span> Text chat</span>
+      </header>
+
+      <section class="conversation" aria-labelledby="heading">
+        <div class="welcome" id="welcome">
+          <div class="welcome-mark" aria-hidden="true">J</div>
+          <p class="eyebrow">YOUR PERSONAL ASSISTANT</p>
+          <h1 id="heading">What can I help with?</h1>
+          <p class="welcome-copy">Ask a question, or add a document and ask Jarvis about its contents.</p>
+          <div class="suggestions" aria-label="Example questions">
+            <button type="button" class="suggestion" data-prompt="Summarize the key points in my file.">Summarize a file</button>
+            <button type="button" class="suggestion" data-prompt="What should I know about this topic?">Ask a question</button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite" aria-label="Conversation"></div>
+      </section>
+
+      <form class="composer" id="chat-form">
+        <div class="file-row" id="file-row" hidden>
+          <span class="file-label">Attached files</span>
+          <ul id="file-list"></ul>
+          <button type="button" id="clear-files" class="clear-files">Remove all</button>
+        </div>
+        <label class="sr-only" for="message">Message Jarvis</label>
+        <textarea id="message" rows="1" maxlength="4000" placeholder="Message Jarvis..." required></textarea>
+        <div class="composer-tools">
+          <div class="composer-left">
+            <label class="attach-button" for="files" title="Attach text or code files">
+              <span aria-hidden="true">＋</span> Add files
+            </label>
+            <input id="files" type="file" multiple accept=".txt,.md,.py,.json,.csv,.html,.css,.js" hidden>
+            <span class="privacy-note">Files are sent to the AI provider with your question.</span>
+          </div>
+          <button class="send-button" id="send" type="submit" aria-label="Send message">
+            <span>Send</span><span aria-hidden="true">↑</span>
+          </button>
+        </div>
+      </form>
+      <p class="footnote">Jarvis can make mistakes. Don’t share sensitive information.</p>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
