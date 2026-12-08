@@ -1,78 +1,67 @@
- # Free OpenAI API Keys
+# Jarvis for learning
 
-Welcome to the Free OpenAI API Keys repository! 🎉
+Jarvis is a local-first K–12 learning assistant. Choose a grade from kindergarten through grade 12, ask in a supported language, and choose a teaching style: a guided lesson, theory, practical examples, step-by-step help, short notes, or an interactive three-question quiz. Attach supported text/code files for practical or theoretical questions about their contents.
 
-Here you can find a collection of free OpenAI API keys for your projects. Feel free to use them and share with others. Each key is unique and randomly generated.
+## Requirements
 
-## How to Use
+- Python 3.10 or newer
+- An OpenAI API key with access to the Chat Completions API
+- Optional: a YouTube Data API v3 key to enable video discovery
 
-1. Copy any of the API keys below.
-2. Use the key in your OpenAI API requests.
-3. Enjoy the power of OpenAI for free!
-## GIVE ME A STAR TO SUPPORT ME OR BY ME A COFFEE
-## API Keys
+## Run locally
 
+Set credentials in your local environment, then start the app from the repository root.
 
-    sk-abcdef1234567890abcdef1234567890abcdef12
-    sk-1234567890abcdef1234567890abcdef12345678
-    sk-abcdefabcdefabcdefabcdefabcdefabcdef12
-    sk-7890abcdef7890abcdef7890abcdef7890abcd
-    sk-1234abcd1234abcd1234abcd1234abcd1234abcd
-    sk-abcd1234abcd1234abcd1234abcd1234abcd1234
-    sk-5678efgh5678efgh5678efgh5678efgh5678efgh
-    sk-efgh5678efgh5678efgh5678efgh5678efgh5678
-    sk-ijkl1234ijkl1234ijkl1234ijkl1234ijkl1234
-    sk-mnop5678mnop5678mnop5678mnop5678mnop5678
-    sk-qrst1234qrst1234qrst1234qrst1234qrst1234
-    sk-uvwx5678uvwx5678uvwx5678uvwx5678uvwx5678
-    sk-1234ijkl1234ijkl1234ijkl1234ijkl1234ijkl
-    sk-5678mnop5678mnop5678mnop5678mnop5678mnop
-    sk-qrst5678qrst5678qrst5678qrst5678qrst5678
-    sk-uvwx1234uvwx1234uvwx1234uvwx1234uvwx1234
-    sk-1234abcd5678efgh1234abcd5678efgh1234abcd
-    sk-5678ijkl1234mnop5678ijkl1234mnop5678ijkl
-    sk-abcdqrstefghuvwxabcdqrstefghuvwxabcdqrst
-    sk-ijklmnop1234qrstijklmnop1234qrstijklmnop
-    sk-1234uvwx5678abcd1234uvwx5678abcd1234uvwx
-    sk-efghijkl5678mnopabcd1234efghijkl5678mnop
-    sk-mnopqrstuvwxabcdmnopqrstuvwxabcdmnopqrst
-    sk-ijklmnopqrstuvwxijklmnopqrstuvwxijklmnop
-    sk-abcd1234efgh5678abcd1234efgh5678abcd1234
-    sk-1234ijklmnop5678ijklmnop1234ijklmnop5678
-    sk-qrstefghuvwxabcdqrstefghuvwxabcdqrstefgh
-    sk-uvwxijklmnop1234uvwxijklmnop1234uvwxijkl
-    sk-abcd5678efgh1234abcd5678efgh1234abcd5678
-    sk-ijklmnopqrstuvwxijklmnopqrstuvwxijklmnop
-    sk-1234qrstuvwxabcd1234qrstuvwxabcd1234qrst
-    sk-efghijklmnop5678efghijklmnop5678efghijkl
-    sk-mnopabcd1234efghmnopabcd1234efghmnopabcd
-    sk-ijklqrst5678uvwxijklqrst5678uvwxijklqrst
-    sk-1234ijkl5678mnop1234ijkl5678mnop1234ijkl
-    sk-abcdqrstefgh5678abcdqrstefgh5678abcdqrst
-    sk-ijklmnopuvwx1234ijklmnopuvwx1234ijklmnop
-    sk-efgh5678abcd1234efgh5678abcd1234efgh5678
-    sk-mnopqrstijkl5678mnopqrstijkl5678mnopqrst
-    sk-1234uvwxabcd5678uvwxabcd1234uvwxabcd5678
-    sk-ijklmnop5678efghijklmnop5678efghijklmnop
-    sk-abcd1234qrstuvwxabcd1234qrstuvwxabcd1234
-    sk-1234efgh5678ijkl1234efgh5678ijkl1234efgh
-    sk-5678mnopqrstuvwx5678mnopqrstuvwx5678mnop
-    sk-abcdijkl1234uvwxabcdijkl1234uvwxabcdijkl
-    sk-ijklmnopabcd5678ijklmnopabcd5678ijklmnop
-    sk-1234efghqrstuvwx1234efghqrstuvwx1234efgh
-    sk-5678ijklmnopabcd5678ijklmnopabcd5678ijkl
-    sk-abcd1234efgh5678abcd1234efgh5678abcd1234
-    sk-ijklmnopqrstuvwxijklmnopqrstuvwxijklmnop
+**PowerShell**
 
+```powershell
+$env:OPENAI_API_KEY = "your-key"
+# Optional; video search is unavailable without this key.
+$env:YOUTUBE_API_KEY = "your-youtube-data-api-key"
+python -m app.server
+```
 
-## Disclaimer
+**macOS / Linux**
 
-The API keys provided in this repository are for educational and testing purposes only. Using these keys for production purposes or any activity that violates OpenAI's terms of service is strictly prohibited.
+```sh
+export OPENAI_API_KEY="your-key"
+# Optional; video search is unavailable without this key.
+export YOUTUBE_API_KEY="your-youtube-data-api-key"
+python -m app.server
+```
 
-## Contributing
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Optionally set `OPENAI_MODEL` to another compatible Chat Completions model or `PORT` to change the local port. The app binds to `127.0.0.1`. Credentials are read by the server and never sent to the browser. Do not commit credentials; use GitHub repository secrets only for workflows that need them.
 
-If you have more free API keys to share, feel free to submit a pull request. Let's help the community together!
+## Learning features
 
-## License
+- **Grade adaptation:** Prompt guidance changes across K–2, 3–5, 6–8, and 9–12. If no grade is selected, Jarvis uses clear, age-neutral language.
+- **Multilingual text:** Choose automatic language matching or English, Spanish, French, Portuguese, Hindi, Urdu, Arabic, or Chinese. The tutor prompt follows that choice.
+- **Teacher-like help:** The default lesson includes a short explanation, worked example, numbered steps, revision notes, and a quick check. Other styles focus on theory, examples, steps, notes, or an interactive quiz.
+- **File questions:** Attach up to five `.txt`, `.md`, `.py`, `.json`, `.csv`, `.html`, `.css`, or `.js` files (100 KB each, 300 KB total). Files are read in the browser and sent to OpenAI with the current question.
+- **Video discovery:** When `YOUTUBE_API_KEY` is configured, Jarvis searches YouTube for the topic, selected grade, and language only. Requests use YouTube's `safeSearch=strict` filter and return up to five attributable results (title, channel, date, and description). Results open on YouTube; Jarvis does not embed or autoplay videos. No results are fabricated when search is not configured.
+- **Progress:** A user-configurable browser-local setting stores only aggregate topic and correct-quiz counts in this browser on this device. It stores no names, questions, files, grade choice, or account identifier. Turn it off to remove saved totals, or use **Clear progress**. Progress is never sent to the server or synchronized.
 
-This repository is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
+## Privacy and limitations
+
+Jarvis does not ask for a student name, school, address, contact details, account credentials, or other identifying information. Do not enter personal or sensitive details into chat, files, or video searches. Chat messages and attached file text are sent to OpenAI to generate answers; only the separate learning topic, grade, and language are sent to YouTube for resource search. Both providers process requests under their own terms and privacy policies. This app does not save conversations or files on the server; chat history lasts only until the page is closed.
+
+Voice interaction is not included: this MVP has no voice capture, speech recognition, or speech synthesis integration. It is intentionally limited to text.
+
+Jarvis can make mistakes and is not a substitute for a teacher. Review learning resources before assigning or relying on them.
+
+## Project layout
+
+- `app/` — local web server and responsive learning interface
+- `assistant/` — grade/language-aware teaching prompts, file validation, and quiz response validation
+- `integrations/` — OpenAI chat and optional YouTube video search clients
+- `tests/` — focused standard-library tests
+
+## Run tests
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+## Security
+
+Use your own authorized API credentials. Never publish API keys or other secrets in source files, commits, issues, or logs. Uploaded files may contain sensitive information; only attach files you are comfortable sending to OpenAI. Video search rejects email addresses and phone-number-like queries, but avoid putting identifying details into topic searches.
